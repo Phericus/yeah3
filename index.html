@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Uhm, Yeah.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- MINIMAL LANDING PAGE -->
+  <main id="landing" class="screen active">
+    <div class="landing-content">
+      <h1 class="title">Uhm, Yeah.</h1>
+      <div class="actions">
+        <button id="createBtn" class="btn btn-primary">Create Lobby</button>
+        <button id="joinBtn" class="btn btn-secondary">Join Lobby</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- JOIN LOBBY MODAL -->
+  <div id="joinModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <input
+        id="codeInput"
+        class="code-input"
+        type="text"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="0000"
+        autocomplete="off"
+      />
+      <p id="joinError" class="error-text"></p>
+      <div class="modal-actions">
+        <button id="cancelJoinBtn" class="btn btn-ghost">Cancel</button>
+        <button id="confirmJoinBtn" class="btn btn-primary">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME ARENA -->
+  <section id="gameScreen" class="screen">
+    <canvas id="gameCanvas"></canvas>
+
+    <div class="hud">
+      <button id="codeBadge" class="code-badge" title="Copy code">----</button>
+      <button id="leaveBtn" class="btn-leave">Leave</button>
+    </div>
+
+    <!-- Mobile D-Pad (shown only on touch devices) -->
+    <div class="touch-controls">
+      <button class="dpad-btn up" data-key="w">▲</button>
+      <div class="dpad-row">
+        <button class="dpad-btn left" data-key="a">◀</button>
+        <button class="dpad-btn down" data-key="s">▼</button>
+        <button class="dpad-btn right" data-key="d">▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Firebase SDK (Compat v10 for clean JS usage) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
